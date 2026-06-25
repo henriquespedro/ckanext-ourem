@@ -1,0 +1,73 @@
+{% ckan_extends %}
+
+{% block header %}
+<header class="ourem-header">
+  <nav class="ourem-navbar container-fluid">
+
+    {# ── Branding ── #}
+    <a class="ourem-brand" href="{{ h.url_for('home.index') }}">
+      <img src="/images/ourem-logo.png"
+           alt="Câmara Municipal de Ourém"
+           class="ourem-brand-logo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      {# fallback SVG se não tiver imagem #}
+      <span class="ourem-brand-fallback" style="display:none;">
+        <span class="ourem-brand-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+      </span>
+      <span class="ourem-brand-divider"></span>
+      <span class="ourem-brand-text">
+        <span class="ourem-brand-title">{{ _('Dados Abertos') }}</span>
+        <span class="ourem-brand-sub">{{ _('Município de Ourém') }}</span>
+      </span>
+    </a>
+
+    {# ── Toggle mobile ── #}
+    <button class="ourem-nav-toggle" type="button"
+            data-bs-toggle="collapse" data-bs-target="#ouremNav"
+            aria-controls="ouremNav" aria-expanded="false"
+            aria-label="{{ _('Abrir menu') }}">
+      <span></span><span></span><span></span>
+    </button>
+
+    {# ── Links de navegação ── #}
+    <div class="collapse navbar-collapse" id="ouremNav">
+      <ul class="ourem-nav-links">
+        <li><a href="{{ h.url_for('dataset.search') }}">{{ _('Conjuntos de dados') }}</a></li>
+        <li><a href="{{ h.url_for('organization.index') }}">{{ _('Organizações') }}</a></li>
+        <li><a href="{{ h.url_for('group.index') }}">{{ _('Grupos') }}</a></li>
+        <li><a href="{{ h.url_for('home.about') }}">{{ _('Sobre') }}</a></li>
+      </ul>
+
+      <div class="ourem-nav-right">
+        {# Acessibilidade #}
+        <button class="ourem-a11y-btn" aria-label="{{ _('Opções de acessibilidade') }}" title="{{ _('Acessibilidade') }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="4" r="2"/>
+            <path d="M19 9h-5.5l-1 3 3.5 2-1.5 6h-2l1-5-3.5-2-3.5 2 1 5H5.5L4 14l3.5-2-1-3H1"/>
+          </svg>
+        </button>
+
+        {# Língua PT #}
+        <span class="ourem-lang-badge">PT</span>
+
+        {# Login/conta #}
+        {% if c.userobj %}
+          <a href="{{ h.url_for('user.read', id=c.userobj.name) }}"
+             class="ourem-user-btn">
+            {{ c.userobj.display_name }}
+          </a>
+        {% else %}
+          <a href="{{ h.url_for('user.login') }}" class="ourem-login-btn">
+            {{ _('Entrar') }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+  </nav>
+</header>
+{% endblock %}

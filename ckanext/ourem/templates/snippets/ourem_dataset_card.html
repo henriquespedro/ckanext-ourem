@@ -1,0 +1,52 @@
+{#
+  Snippet: ourem_dataset_card.html
+  Variáveis: pkg (dict do package_search)
+#}
+{% set formats = [] %}
+{% for res in pkg.resources %}
+  {% if res.format and res.format not in formats %}
+    {% set _ = formats.append(res.format | upper) %}
+  {% endif %}
+{% endfor %}
+
+<a href="{{ h.url_for('dataset.read', id=pkg.name) }}" class="ourem-dataset-card">
+  <div class="ourem-dc-icon">
+    {# Ícone dinâmico por tipo de formato #}
+    {% if 'CSV' in formats or 'XLSX' in formats %}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="icon-table">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>
+      </svg>
+    {% elif 'GEOJSON' in formats or 'GPKG' in formats or 'SHP' in formats %}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="icon-geo">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+    {% elif 'JSON' in formats %}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="icon-json">
+        <path d="M5 3h2v2H5v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5h2v2H5c-1.07-.27-2-.9-2-2v-4a2 2 0 0 0-2-2H0v-2h1a2 2 0 0 0 2-2V5a2 2 0 0 1 2-2m14 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3h2z"/>
+      </svg>
+    {% else %}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="icon-file">
+        <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+      </svg>
+    {% endif %}
+  </div>
+
+  <div class="ourem-dc-body">
+    <div class="ourem-dc-title">{{ pkg.title or pkg.name }}</div>
+    <p class="ourem-dc-desc">
+      {{ (pkg.notes or '') | truncate(110) }}
+    </p>
+  </div>
+
+  <div class="ourem-dc-footer">
+    <div class="ourem-dc-formats">
+      {% for fmt in formats[:3] %}
+        <span class="ourem-fmt ourem-fmt-{{ fmt | lower | replace('/', '') }}">{{ fmt }}</span>
+      {% endfor %}
+    </div>
+    <div class="ourem-dc-date">
+      {{ _('Atualizado:') }}
+      {{ pkg.metadata_modified[:10] if pkg.metadata_modified else '—' }}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,795 @@
+/* ================================================================
+   ckanext-ourem — Folha de estilos principal
+   Município de Ourém — Portal de Dados Abertos
+   Compatible com CKAN 2.10 + Bootstrap 5
+   ================================================================ */
+
+/* ── Variáveis ─────────────────────────────────────────────────── */
+:root {
+  --ou-vermelho:       #9b1c1c;
+  --ou-vermelho-escuro:#7f1d1d;
+  --ou-vermelho-claro: #fef2f2;
+  --ou-cinza-fundo:    #f8f8f6;
+  --ou-cinza-borda:    #e5e5e0;
+  --ou-texto:          #1a1a1a;
+  --ou-texto-suave:    #5a5a5a;
+  --ou-branco:         #ffffff;
+  --ou-font-display:   'Outfit', 'Segoe UI', sans-serif;
+  --ou-font-body:      'Inter', 'Segoe UI', sans-serif;
+  --ou-radius:         8px;
+  --ou-shadow:         0 2px 12px rgba(0,0,0,0.08);
+  --ou-shadow-hover:   0 6px 24px rgba(155,28,28,0.12);
+}
+
+/* ── Reset & base ──────────────────────────────────────────────── */
+body {
+  font-family: var(--ou-font-body);
+  color: var(--ou-texto);
+  background: var(--ou-branco);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAVBAR ────────────────────────────────────────────────────── */
+.ourem-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--ou-branco);
+  border-bottom: 1px solid var(--ou-cinza-borda);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.ourem-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  gap: 24px;
+}
+
+/* Branding */
+.ourem-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.ourem-brand-logo {
+  height: 42px;
+  width: auto;
+}
+
+.ourem-brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--ou-vermelho);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.ourem-brand-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--ou-cinza-borda);
+  margin: 0 4px;
+}
+
+.ourem-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.ourem-brand-title {
+  font-family: var(--ou-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ou-vermelho);
+}
+
+.ourem-brand-sub {
+  font-size: 11px;
+  color: var(--ou-texto-suave);
+  font-weight: 500;
+}
+
+/* Nav links */
+.ourem-nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 28px;
+  align-items: center;
+}
+
+.ourem-nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ou-texto);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.ourem-nav-links a:hover,
+.ourem-nav-links a.active {
+  color: var(--ou-vermelho);
+  border-bottom-color: var(--ou-vermelho);
+}
+
+.ourem-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.ourem-a11y-btn {
+  background: none;
+  border: 1px solid var(--ou-cinza-borda);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ou-texto-suave);
+  transition: all 0.15s;
+}
+
+.ourem-a11y-btn:hover {
+  border-color: var(--ou-vermelho);
+  color: var(--ou-vermelho);
+}
+
+.ourem-lang-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ou-texto-suave);
+  letter-spacing: 0.5px;
+}
+
+.ourem-login-btn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ou-vermelho);
+  text-decoration: none;
+  padding: 7px 16px;
+  border: 1px solid var(--ou-vermelho);
+  border-radius: var(--ou-radius);
+  transition: all 0.15s;
+}
+
+.ourem-login-btn:hover {
+  background: var(--ou-vermelho);
+  color: var(--ou-branco);
+}
+
+.ourem-user-btn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ou-vermelho);
+  text-decoration: none;
+}
+
+.ourem-nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.ourem-nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ou-texto);
+  border-radius: 2px;
+}
+
+/* ── HERO ──────────────────────────────────────────────────────── */
+.ourem-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  /* Substitui /images/castelo-ourem.jpg pela foto real do Castelo de Ourém */
+  background: url('/images/castelo-ourem.jpg') center center / cover no-repeat;
+  overflow: hidden;
+}
+
+.ourem-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.72) 0%,
+    rgba(0,0,0,0.55) 50%,
+    rgba(0,0,0,0.15) 100%
+  );
+}
+
+.ourem-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 56px 48px;
+  max-width: 680px;
+}
+
+.ourem-hero-title {
+  font-family: var(--ou-font-display);
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--ou-branco);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.ourem-hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+/* Barra de pesquisa */
+.ourem-search-form { width: 100%; max-width: 560px; }
+
+.ourem-search-bar {
+  display: flex;
+  background: var(--ou-branco);
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.ourem-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 22px;
+  font-family: var(--ou-font-body);
+  font-size: 15px;
+  color: var(--ou-texto);
+  background: transparent;
+}
+
+.ourem-search-input::placeholder { color: #aaa; }
+
+.ourem-search-btn {
+  background: var(--ou-vermelho);
+  border: none;
+  padding: 0 22px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+  border-radius: 0 50px 50px 0;
+  transition: background 0.15s;
+}
+
+.ourem-search-btn:hover { background: var(--ou-vermelho-escuro); }
+
+.ourem-search-hints {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ourem-search-hints span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+
+.ourem-search-hints a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+.ourem-search-hints a:hover { color: white; }
+
+/* Brasão + slogan */
+.ourem-hero-brand {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ourem-hero-brasao {
+  width: 90px;
+  height: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+.ourem-hero-slogan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.ourem-slogan-name {
+  font-family: 'Outfit', cursive, sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.ourem-slogan-sub {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* ── CORPO PRINCIPAL ───────────────────────────────────────────── */
+.ourem-main-body {
+  background: var(--ou-cinza-fundo);
+  padding: 0;
+}
+
+.ourem-two-col {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* ── SECÇÕES ───────────────────────────────────────────────────── */
+.ourem-section {
+  margin-bottom: 36px;
+}
+
+.ourem-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.ourem-section-title {
+  font-family: var(--ou-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ou-vermelho);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.ourem-section-title svg { flex-shrink: 0; }
+
+.ourem-ver-todos {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ou-vermelho);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.15s;
+}
+
+.ourem-ver-todos:hover { gap: 8px; }
+
+/* ── GRUPOS (TEMAS) ────────────────────────────────────────────── */
+.ourem-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.ourem-group-card {
+  background: var(--ou-branco);
+  border: 1px solid var(--ou-cinza-borda);
+  border-radius: var(--ou-radius);
+  padding: 16px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ourem-group-card:hover {
+  border-color: var(--ou-vermelho);
+  box-shadow: var(--ou-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.ourem-group-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--ou-vermelho-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ou-vermelho);
+}
+
+.ourem-group-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.ourem-group-icon-emoji { font-size: 22px; }
+
+.ourem-group-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ou-texto);
+  line-height: 1.3;
+}
+
+.ourem-group-count {
+  font-size: 11px;
+  color: var(--ou-texto-suave);
+}
+
+/* ── DATASET CARDS ─────────────────────────────────────────────── */
+.ourem-datasets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.ourem-dataset-card {
+  background: var(--ou-branco);
+  border: 1px solid var(--ou-cinza-borda);
+  border-radius: var(--ou-radius);
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.15s;
+}
+
+.ourem-dataset-card:hover {
+  border-color: var(--ou-vermelho);
+  box-shadow: var(--ou-shadow-hover);
+}
+
+.ourem-dc-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--ou-vermelho-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ou-vermelho);
+  flex-shrink: 0;
+}
+
+.ourem-dc-body { flex: 1; }
+
+.ourem-dc-title {
+  font-family: var(--ou-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ou-texto);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.ourem-dc-desc {
+  font-size: 12px;
+  color: var(--ou-texto-suave);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.ourem-dc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--ou-cinza-borda);
+}
+
+.ourem-dc-formats { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.ourem-fmt {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.ourem-fmt-csv   { background: #dcfce7; color: #166534; }
+.ourem-fmt-xlsx  { background: #dcfce7; color: #166534; }
+.ourem-fmt-json  { background: #fef9c3; color: #854d0e; }
+.ourem-fmt-geojson { background: #ede9fe; color: #5b21b6; }
+.ourem-fmt-gpkg  { background: #ede9fe; color: #5b21b6; }
+.ourem-fmt-shp   { background: #ede9fe; color: #5b21b6; }
+.ourem-fmt-wms   { background: #dbeafe; color: #1e40af; }
+.ourem-fmt-wfs   { background: #dbeafe; color: #1e40af; }
+.ourem-fmt-pdf   { background: #fef2f2; color: #991b1b; }
+
+.ourem-dc-date {
+  font-size: 11px;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+/* ── SIDEBAR ───────────────────────────────────────────────────── */
+.ourem-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ourem-side-box {
+  background: var(--ou-branco);
+  border: 1px solid var(--ou-cinza-borda);
+  border-radius: var(--ou-radius);
+  padding: 20px;
+}
+
+.ourem-side-title {
+  font-family: var(--ou-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ou-vermelho);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+}
+
+.ourem-side-text {
+  font-size: 13px;
+  color: var(--ou-texto-suave);
+  line-height: 1.65;
+  margin: 0 0 12px;
+}
+
+.ourem-side-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ou-vermelho);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ourem-side-link:hover { text-decoration: underline; }
+
+.ourem-quick-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ourem-quick-links li {
+  border-bottom: 1px solid var(--ou-cinza-borda);
+}
+
+.ourem-quick-links li:last-child { border-bottom: none; }
+
+.ourem-quick-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  font-size: 13px;
+  color: var(--ou-texto);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.ourem-quick-links a:hover { color: var(--ou-vermelho); }
+
+/* ── FOOTER ────────────────────────────────────────────────────── */
+.ourem-footer {
+  background: var(--ou-vermelho);
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+}
+
+.ourem-footer-inner {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding: 48px 48px 36px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ourem-footer-logo {
+  height: 52px;
+  width: auto;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.ourem-footer-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ourem-footer-col h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ou-branco);
+  margin: 0 0 14px;
+}
+
+.ourem-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ourem-footer-col ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+
+.ourem-footer-col ul li svg { flex-shrink: 0; margin-top: 2px; opacity: 0.7; }
+
+.ourem-footer-col a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.ourem-footer-col a:hover { color: var(--ou-branco); }
+
+/* Redes sociais */
+.ourem-social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ourem-social-links a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.8) !important;
+  transition: all 0.15s !important;
+}
+
+.ourem-social-links a:hover {
+  background: rgba(255,255,255,0.15);
+  color: var(--ou-branco) !important;
+  border-color: rgba(255,255,255,0.5);
+}
+
+/* Barra inferior */
+.ourem-footer-bottom {
+  background: var(--ou-vermelho-escuro);
+  padding: 14px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.ourem-footer-bottom a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.ourem-footer-bottom a:hover { color: white; }
+.ourem-footer-sep { opacity: 0.4; }
+
+/* ── Estados utilitários ───────────────────────────────────────── */
+.ourem-empty {
+  font-size: 14px;
+  color: var(--ou-texto-suave);
+  padding: 24px;
+  text-align: center;
+  background: var(--ou-branco);
+  border: 1px dashed var(--ou-cinza-borda);
+  border-radius: var(--ou-radius);
+}
+
+/* ── Overrides ao core CKAN ────────────────────────────────────── */
+
+/* Remove a masthead/account bar vermelha padrão do CKAN */
+.account-masthead { display: none; }
+
+/* Oculta toolbar do módulo de debug em produção */
+.debug-footer { display: none; }
+
+/* Ajusta padding da página na homepage */
+.ourem-home .wrapper { padding: 0; }
+.ourem-home #content { padding: 0; }
+
+/* Botões padrão CKAN com cor Ourém */
+.btn-primary {
+  background-color: var(--ou-vermelho);
+  border-color: var(--ou-vermelho);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--ou-vermelho-escuro);
+  border-color: var(--ou-vermelho-escuro);
+}
+
+/* Links em geral */
+a { color: var(--ou-vermelho); }
+a:hover { color: var(--ou-vermelho-escuro); }
+
+/* ── Responsivo ────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .ourem-two-col { grid-template-columns: 1fr; }
+  .ourem-col-side { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .ourem-footer-inner { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .ourem-navbar { padding: 0 20px; height: 56px; }
+  .ourem-nav-links, .ourem-nav-right { display: none; }
+  .ourem-nav-toggle { display: flex; }
+
+  .ourem-hero-content { padding: 40px 20px; }
+  .ourem-hero-brand { display: none; }
+
+  .ourem-two-col { padding: 20px; }
+  .ourem-groups-grid { grid-template-columns: repeat(2, 1fr); }
+  .ourem-datasets-grid { grid-template-columns: 1fr; }
+  .ourem-col-side { grid-template-columns: 1fr; }
+
+  .ourem-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 24px;
+  }
+  .ourem-footer-bottom { padding: 14px 24px; flex-wrap: wrap; }
+}

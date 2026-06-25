@@ -1,0 +1,108 @@
+{% ckan_extends %}
+
+{% block footer %}
+<footer class="ourem-footer">
+  <div class="ourem-footer-inner container-fluid">
+
+    {# Coluna branding #}
+    <div class="ourem-footer-brand">
+      <img src="/images/ourem-logo-white.png"
+           alt="Câmara Municipal de Ourém"
+           class="ourem-footer-logo"
+           onerror="this.style.display='none'">
+      <p class="ourem-footer-desc">
+        {{ _('Portal de dados abertos do Município de Ourém.') }}
+        {{ _('Promovemos a transparência e a participação cidadã.') }}
+      </p>
+    </div>
+
+    {# Contacto #}
+    <div class="ourem-footer-col">
+      <h4>{{ _('Contacto') }}</h4>
+      <ul>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Praça D. Maria II, n.º 1<br>2490-499 Ourém
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          +351 249 540 900
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <a href="mailto:geral@cm-ourem.pt">geral@cm-ourem.pt</a>
+        </li>
+      </ul>
+    </div>
+
+    {# Recursos #}
+    <div class="ourem-footer-col">
+      <h4>{{ _('Recursos') }}</h4>
+      <ul>
+        <li><a href="#">{{ _('Termos de utilização') }}</a></li>
+        <li><a href="#">{{ _('Política de privacidade') }}</a></li>
+        <li><a href="#">{{ _('Acessibilidade') }}</a></li>
+        <li><a href="{{ h.url_for('home.about') }}">{{ _('Mapa do site') }}</a></li>
+      </ul>
+    </div>
+
+    {# Desenvolvedores #}
+    <div class="ourem-footer-col">
+      <h4>{{ _('Desenvolvedores') }}</h4>
+      <ul>
+        <li><a href="/api/3/action/package_list">{{ _('API CKAN') }}</a></li>
+        <li><a href="https://docs.ckan.org/en/2.10/api/" target="_blank" rel="noopener">{{ _('Documentação da API') }}</a></li>
+        <li><a href="/api/3/action/package_search?q=&rows=100">{{ _('Exportar catálogo (DCAT)') }}</a></li>
+      </ul>
+    </div>
+
+    {# Redes sociais #}
+    <div class="ourem-footer-col ourem-footer-social-col">
+      <h4>{{ _('Siga-nos') }}</h4>
+      <div class="ourem-social-links">
+        <a href="https://www.facebook.com/cm.ourem" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/cm_ourem" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@cm-ourem" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/cm-ourem" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  {# Barra inferior #}
+  <div class="ourem-footer-bottom">
+    <span>{{ _('Powered by') }} <a href="https://ckan.org" target="_blank" rel="noopener">CKAN 2.10</a></span>
+    <span class="ourem-footer-sep">|</span>
+    <span>{{ _('Portal de Dados Abertos do Município de Ourém') }}</span>
+  </div>
+</footer>
+{% endblock %}
